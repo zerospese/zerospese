@@ -56,4 +56,22 @@ if(lang){
   setLanguage(lang.value || 'it');
 }
 </script>
+<script>
+const earnedInput = document.getElementById('earned');
+const hoursInput = document.getElementById('hours');
+const hourlyOutput = document.getElementById('hourly');
+
+function updateHourlyRate() {
+  const earned = parseFloat(earnedInput.value) || 0;
+  const hours = parseFloat(hoursInput.value) || 0;
+
+  hourlyOutput.textContent = hours > 0
+    ? `€${(earned / hours).toFixed(2)} / h`
+    : '—';
+}
+
+earnedInput.addEventListener('input', updateHourlyRate);
+hoursInput.addEventListener('input', updateHourlyRate);
+updateHourlyRate();
+</script>
 </body></html>
