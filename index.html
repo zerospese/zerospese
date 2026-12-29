@@ -73,5 +73,18 @@ function updateHourlyRate() {
 earnedInput.addEventListener('input', updateHourlyRate);
 hoursInput.addEventListener('input', updateHourlyRate);
 updateHourlyRate();
+const weeklyInput = document.getElementById('weekly');
+const weeksInput = document.getElementById('weeks');
+const savedOutput = document.getElementById('saved');
+
+function updateSavingsGoal() {
+    const weekly = parseFloat(weeklyInput.value) || 0;
+    const weeks = parseInt(weeksInput.value, 10) || 0;
+    savedOutput.textContent = `€${(weekly * weeks).toFixed(2)}`;
+}
+
+weeklyInput.addEventListener('input', updateSavingsGoal);
+weeksInput.addEventListener('input', updateSavingsGoal);
+updateSavingsGoal();
 </script>
 </body></html>
