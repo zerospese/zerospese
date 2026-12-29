@@ -86,5 +86,31 @@ function updateSavingsGoal() {
 weeklyInput.addEventListener('input', updateSavingsGoal);
 weeksInput.addEventListener('input', updateSavingsGoal);
 updateSavingsGoal();
+
+const filterButtons = document.querySelectorAll('.filter');
+const opportunityCards = document.querySelectorAll('.opportunity');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        opportunityCards.forEach(card => {
+            const category = card.dataset.kind;
+
+            if (selected === 'all' || category === selected) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    });
+});
+
 </script>
 </body></html>
